@@ -13,7 +13,8 @@
     "dev:backend": "cd apps/backend && .venv\\Scripts\\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
     "dev:desktop": "npm --workspace apps/desktop run dev",
     "build": "npm --workspace packages/core run build && npm --workspace packages/plugins run build && npm --workspace apps/desktop run build",
-    "test:backend": "cd apps/backend && .venv\\Scripts\\python -m pytest"
+    "test:backend": "cd apps/backend && .venv\\Scripts\\python -m pytest",
+    "test:archives": "node --test scripts/archive-compatibility.test.cjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
@@ -23,7 +24,13 @@
     "shell-quote": "^1.12.0",
     "minimatch@>=7 <11": "^11.0.10",
     "cross-spawn@^7": "^7.1.2",
-    "tar@^7": "^7.5.24"
+    "tar@^7": "^7.5.24",
+    "app-builder-lib": {
+      "tar": "^8.1.0"
+    },
+    "node-gyp": {
+      "tar": "^7.5.24"
+    }
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"

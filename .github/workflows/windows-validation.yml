@@ -33,6 +33,8 @@ jobs:
         run: npm ci
       - name: Core ESM and CommonJS schema regressions
         run: npm --workspace packages/core test
+      - name: Builder archive and native-header compatibility
+        run: npm run test:archives
       - name: Build libraries, renderer, and NSIS installer
         run: |
           npm --workspace packages/core run build
